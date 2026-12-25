@@ -42,13 +42,21 @@ def load_data():
     return load_cleveland()
 
 
-def split_and_scale(df, seed):
-    """Stratified 70/30 split. Scaling is fitted on the training set only."""
-    X = df.drop(columns=["hd"])
+def split_and_scale(df, seed, test_size=TEST_SIZE, leaky=False):
+    """Stratified split. Default: scaling is fitted on the training set only.
+
+    leaky=True reproduces the authors' order: the four continuous columns are
+    scaled on the FULL dataset before splitting (Experiment 4 only).
+    """
+    X = df.drop(columns=["hd"]).copy()
     y = df["hd"]
+    if leaky:
+        X[CONTINUOUS] = StandardScaler().fit_transform(X[CONTINUOUS])
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=TEST_SIZE, stratify=y, random_state=seed
+        X, y, test_size=test_size, stratify=y, random_state=seed
     )
+    if leaky:
+        return X_train, X_test, y_train, y_test
     scaler = StandardScaler().fit(X_train[CONTINUOUS])
     X_train = X_train.copy()
     X_test = X_test.copy()
@@ -119,21 +127,24 @@ def metrics(y_true, y_pred, y_score):
     }
 
 
-def fit_and_evaluate(df, seed):
-    """Run all six models plus the extra SVM on one split.
+def fit_and_evaluate(df, seed, test_size=TEST_SIZE, leaky=False, include_extra=True,
+                     models_only=None):
+    """Run the models on one split. Returns {model_name: metrics dict}.
 
-    Returns {model_name: metrics dict}.
+    models_only: optional list of main model names to run (saves time).
     """
-    X_train, X_test, y_train, y_test = split_and_scale(df, seed)
+    X_train, X_test, y_train, y_test = split_and_scale(df, seed, test_size, leaky)
     out = {}
-    models = build_models(seed)
-    for name, model in models.items():
+    for name, model in build_models(seed).items():
+        if models_only is not None and name not in models_only:
+            continue
         if name == "Neural network":
             model = fit_neural_network(X_train, y_train, seed)
         else:
             model.fit(X_train, y_train)
         out[name] = metrics(y_test, model.predict(X_test), scores_for(model, X_test))
-    for name, model in build_extra_models(seed).items():
-        model.fit(X_train, y_train)
-        out[name] = metrics(y_test, model.predict(X_test), scores_for(model, X_test))
+    if include_extra:
+        for name, model in build_extra_models(seed).items():
+            model.fit(X_train, y_train)
+            out[name] = metrics(y_test, model.predict(X_test), scores_for(model, X_test))
     return out
