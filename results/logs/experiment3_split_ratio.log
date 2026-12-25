@@ -1,0 +1,38 @@
+Raw rows: 303
+Rows with missing values dropped: 6
+Rows after cleaning: 297
+Class counts (hd): {0: 160, 1: 137}
+60:40 done
+D:\uni\mlf\cad_reproduction\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:604: ConvergenceWarning: lbfgs failed to converge after 35 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+70:30 done
+D:\uni\mlf\cad_reproduction\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:604: ConvergenceWarning: lbfgs failed to converge after 28 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+80:20 done
+ratio               model  accuracy_mean  accuracy_sd  auc_mean
+60:40 Logistic regression         0.8316       0.0297    0.9002
+60:40       Decision tree         0.7734       0.0502    0.8201
+60:40       Random forest         0.8239       0.0276    0.9039
+60:40                 SVM         0.8324       0.0268    0.8978
+60:40                 kNN         0.7679       0.0336    0.8553
+60:40      Neural network         0.8203       0.0372    0.8818
+70:30 Logistic regression         0.8336       0.0365    0.9000
+70:30       Decision tree         0.7647       0.0477    0.8243
+70:30       Random forest         0.8222       0.0321    0.9025
+70:30                 SVM         0.8298       0.0337    0.8996
+70:30                 kNN         0.7696       0.0356    0.8569
+70:30      Neural network         0.8229       0.0388    0.8916
+80:20 Logistic regression         0.8333       0.0444    0.9007
+80:20       Decision tree         0.7573       0.0535    0.8232
+80:20       Random forest         0.8230       0.0448    0.9035
+80:20                 SVM         0.8303       0.0388    0.8993
+80:20                 kNN         0.7760       0.0446    0.8646
+80:20      Neural network         0.8200       0.0555    0.8821

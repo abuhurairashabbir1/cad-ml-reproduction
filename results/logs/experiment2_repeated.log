@@ -1,0 +1,68 @@
+Raw rows: 303
+Rows with missing values dropped: 6
+Rows after cleaning: 297
+Class counts (hd): {0: 160, 1: 137}
+seed 111 done
+D:\uni\mlf\cad_reproduction\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:604: ConvergenceWarning: lbfgs failed to converge after 35 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+seed 112 done
+seed 113 done
+seed 114 done
+seed 115 done
+seed 116 done
+seed 117 done
+seed 118 done
+seed 119 done
+seed 120 done
+seed 121 done
+seed 122 done
+seed 123 done
+seed 124 done
+seed 125 done
+seed 126 done
+seed 127 done
+seed 128 done
+seed 129 done
+seed 130 done
+seed 131 done
+seed 132 done
+seed 133 done
+seed 134 done
+seed 135 done
+seed 136 done
+seed 137 done
+seed 138 done
+seed 139 done
+seed 140 done
+seed 141 done
+seed 142 done
+seed 143 done
+seed 144 done
+seed 145 done
+seed 146 done
+seed 147 done
+seed 148 done
+seed 149 done
+seed 150 done
+seed 151 done
+seed 152 done
+seed 153 done
+seed 154 done
+seed 155 done
+seed 156 done
+seed 157 done
+seed 158 done
+seed 159 done
+seed 160 done
+                          model  accuracy_mean  accuracy_sd  sensitivity_mean  sensitivity_sd  f1_mean  f1_sd  auc_mean  auc_sd  acc_paper
+            Logistic regression         0.8336       0.0365            0.7943          0.0621   0.8161 0.0416    0.9000  0.0304     0.8764
+                  Decision tree         0.7647       0.0477            0.7143          0.0767   0.7384 0.0540    0.8243  0.0436     0.7978
+                  Random forest         0.8222       0.0321            0.7676          0.0586   0.8006 0.0381    0.9025  0.0266     0.8764
+                            SVM         0.8298       0.0337            0.7714          0.0642   0.8079 0.0420    0.8996  0.0301     0.8652
+                            kNN         0.7696       0.0356            0.6724          0.0643   0.7304 0.0470    0.8569  0.0309     0.8427
+                 Neural network         0.8229       0.0388            0.7890          0.0661   0.8057 0.0426    0.8916  0.0323     0.9303
+SVM (sklearn default, unscaled)         0.7016       0.0440            0.6838          0.0689   0.6810 0.0451    0.7924  0.0511        NaN

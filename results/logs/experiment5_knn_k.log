@@ -1,0 +1,58 @@
+Raw rows: 303
+Rows with missing values dropped: 6
+Rows after cleaning: 297
+Class counts (hd): {0: 160, 1: 137}
+seed 111: k=3
+seed 112: k=4
+seed 113: k=5
+seed 114: k=1
+seed 115: k=5
+seed 116: k=5
+seed 117: k=3
+seed 118: k=3
+seed 119: k=1
+seed 120: k=1
+seed 121: k=3
+seed 122: k=3
+seed 123: k=13
+seed 124: k=5
+seed 125: k=3
+seed 126: k=4
+seed 127: k=3
+seed 128: k=7
+seed 129: k=1
+seed 130: k=6
+seed 131: k=10
+seed 132: k=1
+seed 133: k=7
+seed 134: k=3
+seed 135: k=7
+seed 136: k=1
+seed 137: k=4
+seed 138: k=1
+seed 139: k=1
+seed 140: k=7
+seed 141: k=3
+seed 142: k=5
+seed 143: k=7
+seed 144: k=11
+seed 145: k=9
+seed 146: k=7
+seed 147: k=5
+seed 148: k=1
+seed 149: k=12
+seed 150: k=3
+seed 151: k=7
+seed 152: k=1
+seed 153: k=4
+seed 154: k=6
+seed 155: k=5
+seed 156: k=7
+seed 157: k=6
+seed 158: k=11
+seed 159: k=6
+seed 160: k=5
+chosen k distribution: {1: 10, 3: 10, 4: 4, 5: 8, 6: 4, 7: 8, 9: 1, 10: 1, 11: 2, 12: 1, 13: 1}
+                setting  accuracy_mean  accuracy_sd  sensitivity_mean  sensitivity_sd  f1_mean  f1_sd  auc_mean  auc_sd
+         k = 10 (paper)         0.7696       0.0356            0.6724          0.0643   0.7304 0.0470    0.8569  0.0309
+k tuned on training set         0.7693       0.0357            0.6981          0.0693   0.7374 0.0469    0.8350  0.0502

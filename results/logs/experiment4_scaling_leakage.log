@@ -1,0 +1,17 @@
+D:\uni\mlf\cad_reproduction\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:604: ConvergenceWarning: lbfgs failed to converge after 257 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+Raw rows: 303
+Rows with missing values dropped: 6
+Rows after cleaning: 297
+Class counts (hd): {0: 160, 1: 137}
+              model  accuracy_clean_mean  accuracy_leaky_mean  accuracy_diff_mean  accuracy_diff_sd  auc_diff_mean
+Logistic regression               0.8336               0.8333             -0.0002            0.0016         0.0000
+      Decision tree               0.7647               0.7644             -0.0002            0.0016        -0.0006
+      Random forest               0.8222               0.8222              0.0000            0.0059        -0.0004
+                SVM               0.8298               0.8298              0.0000            0.0000         0.0000
+                kNN               0.7696               0.7678             -0.0018            0.0076         0.0006
+     Neural network               0.8229               0.8207             -0.0022            0.0250        -0.0018
