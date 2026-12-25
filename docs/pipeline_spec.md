@@ -73,11 +73,23 @@ These do not block the reproduction. They go in the report under "discrepancies"
 
 | Choice | Value we use | Reason |
 |---|---|---|
-| Random seed (base) | To be set in code | Not in paper |
+| Random seed (base) | 111 (authors' value, from their R script) | Not in paper |
 | Seeds for repeated runs | To be decided | Brief requires repeated runs |
-| SVM kernel and C | Default RBF, C = 1 (to be confirmed) | Paper silent |
+| SVM kernel and C | Library defaults: RBF kernel, C = 1 | Paper silent (user decision) |
+| Logistic regression penalty | None (C = inf), matching R `glm()` | Paper silent on penalty |
 | Neural network training details | Solver and max iterations to be set | Paper silent |
 | Positive class | disease = 1 | Assumed from paper |
+
+## Baseline result (logistic regression, seed 111, single split)
+
+| Metric | Paper (Table 2) | Ours | Note |
+|---|---|---|---|
+| Accuracy | 0.8764 | 0.7889 | Single split, 90 test rows |
+| Sensitivity | 0.8000 | 0.8095 | |
+| F1 | 0.8786 | 0.7816 | |
+| AUC | 0.883 | 0.9092 | |
+
+Split sizes: ours are 207 train / 90 test. The paper reports 208 / 87. Our split uses scikit-learn's rounding (test = ceil(0.3 × 297) = 90), so the two splits cannot match exactly. One split is a weak comparison, which is why the brief requires repeated runs.
 
 ## Open questions
 
