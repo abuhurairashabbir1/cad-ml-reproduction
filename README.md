@@ -4,6 +4,8 @@ Paper: Akella A., Akella S. "Machine Learning Algorithms for Predicting Coronary
 
 Authors' code: https://github.com/aa54/CAD_1 (R).
 
+**Team (ML Semester Project FA26, GroupXX):** Abu Huraira, Mohsin Ali, Ahtisham.
+
 This repository reimplements the paper's six classifiers in Python and tests its results on the UCI Cleveland heart-disease data. It is a course reproduction study, not a peer-reviewed publication.
 
 ## Summary of findings
